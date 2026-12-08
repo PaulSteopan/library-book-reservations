@@ -1,0 +1,281 @@
+/* =====================================================
+   Library website stylesheet
+   Colour scheme: forest green, cream paper, brass gold
+   ===================================================== */
+
+:root {
+    --green:      #1f4037;
+    --green-dark: #163029;
+    --green-soft: #e6eee9;
+    --brass:      #b8892b;
+    --brass-dark: #946d1c;
+    --paper:      #fbf7ee;
+    --page:       #efe8d8;
+    --ink:        #2a2623;
+    --muted:      #6d655b;
+    --line:       #d9cfb9;
+    --red:        #9b2c2c;
+    --serif:      Georgia, "Times New Roman", serif;
+    --sans:       "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--page);
+    min-height: 100vh;
+    display: flex;                 /* keeps the footer at the bottom */
+    flex-direction: column;
+    border-top: 6px solid var(--brass);
+}
+
+/* ---------------- Header ---------------- */
+.header {
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.header-inner {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 22px 24px 0 24px;
+    display: flex;
+    flex-direction: column;        /* title on top, menu bar below */
+    align-items: center;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.header h1::after {                /* small tagline under the title */
+    content: "Search \00B7  Reserve \00B7  Read";
+    display: block;
+    margin-top: 2px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #e3c887;
+}
+
+/* menu bar */
+.nav {
+    width: 100%;
+    margin-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 13px;
+    padding: 14px 22px;
+    border-bottom: 3px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.nav a:hover {
+    background: var(--green-dark);
+    border-bottom-color: var(--brass);
+}
+
+/* ---------------- Main content ---------------- */
+.content {
+    flex: 1;                       /* pushes the footer down */
+    width: 100%;
+    max-width: 1050px;
+    margin: 32px auto;
+    padding: 34px 40px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green);
+    border-radius: 3px;
+    box-shadow: 0 2px 10px rgba(60, 45, 20, 0.15);
+}
+
+h2 {
+    margin: 0 0 20px 0;
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: 30px;
+    color: var(--green);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--brass);
+}
+
+p { margin: 0 0 12px 0; }
+
+a { color: var(--green); }
+a:hover { color: var(--brass-dark); }
+
+/* ---------------- Forms ---------------- */
+form p {
+    margin: 16px 0 5px 0;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--green);
+}
+
+input[type=text],
+input[type=password],
+select {
+    width: 100%;
+    max-width: 380px;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #c4b99f;
+    border-radius: 3px;
+}
+
+input[type=text]:focus,
+input[type=password]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(31, 64, 55, 0.18);
+}
+
+/* ---------------- Buttons ---------------- */
+input[type=submit] {
+    margin-top: 8px;
+    padding: 10px 24px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #fff;
+    background: var(--green);
+    border: none;
+    border-bottom: 3px solid var(--brass);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+input[type=submit]:hover {
+    background: var(--green-dark);
+}
+
+/* ---------------- Tables ---------------- */
+table {
+    width: 100%;
+    margin: 18px 0;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--line);
+}
+
+th {
+    background: var(--green);
+    color: #fff;
+    font-family: var(--serif);
+    font-weight: normal;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-align: left;
+    padding: 12px 12px;
+}
+
+td {
+    padding: 11px 12px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+}
+
+tr:nth-child(even) td { background: #faf6ec; }
+tr:hover td { background: var(--green-soft); }
+
+td form { margin: 0; }
+td input[type=submit] { margin: 0; padding: 7px 16px; font-size: 12px; }
+
+/* ---------------- Messages ---------------- */
+.error {
+    background: #f9e8e6;
+    color: var(--red);
+    border-left: 5px solid var(--red);
+    padding: 10px 14px;
+    border-radius: 2px;
+}
+
+.success {
+    background: var(--green-soft);
+    color: var(--green);
+    border-left: 5px solid var(--green);
+    padding: 10px 14px;
+    border-radius: 2px;
+}
+
+/* ---------------- Page numbers ---------------- */
+.pages { margin-top: 18px; }
+
+.pages a, .pages b {
+    display: inline-block;
+    min-width: 34px;
+    padding: 5px 10px;
+    margin-right: 5px;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #c4b99f;
+    border-radius: 3px;
+    background: #fff;
+}
+
+.pages a:hover {
+    background: var(--green-soft);
+    border-color: var(--green);
+}
+
+.pages b {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+/* ---------------- Footer ---------------- */
+.footer {
+    background: var(--green-dark);
+    color: #cfd9d3;
+    text-align: center;
+    padding: 22px 20px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-top: 4px solid var(--brass);
+}
+
+.footer p { margin: 0; }
+
+/* ---------------- Small screens ---------------- */
+@media (max-width: 700px) {
+    .header h1 { font-size: 26px; letter-spacing: 2px; }
+    .nav a { padding: 11px 12px; font-size: 12px; }
+    .content { margin: 0; padding: 22px 16px; border-radius: 0; border-left: 0; border-right: 0; }
+    h2 { font-size: 24px; }
+    table { display: block; overflow-x: auto; font-size: 14px; }
+    input[type=text], input[type=password], select { max-width: 100%; }
+}
